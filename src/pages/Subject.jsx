@@ -1,5 +1,5 @@
 import React from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, Navigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import FloatingPopup from "@/components/popup/FloatingPopup";
 import {
@@ -56,13 +56,10 @@ export default function Subject() {
   const { subject } = useParams();
   const config = SUBJECT_CONFIG[subject];
 
+  // Une URL inattendue (ex. retour d'une connexion Google sur un chemin inconnu)
+  // ne doit jamais bloquer l'utilisateur : on le ramène simplement à l'accueil.
   if (!config) {
-    return (
-      <div className="p-10 text-center">
-        Matière inconnue.
-        <Link to="/" className="text-primary underline ml-2">Retour</Link>
-      </div>
-    );
+    return <Navigate to="/" replace />;
   }
 
   return (

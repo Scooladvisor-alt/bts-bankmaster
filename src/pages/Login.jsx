@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,14 @@ export default function Login() {
   // Post-login destination (e.g. the MCP OAuth consent page sends users here
   // with returnTo so the grant flow can resume). Same-origin paths only.
   const returnTo = safeReturnTo();
+
+  // Au retour d'une connexion Google, l'utilisateur est déjà connecté :
+  // on ne réaffiche pas le formulaire, on le renvoie dans l'application.
+  useEffect(() => {
+    base44.auth.isAuthenticated().then((ok) => {
+      if (ok) window.location.href = returnTo === "/login" ? "/" : returnTo;
+    });
+  }, [returnTo]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();

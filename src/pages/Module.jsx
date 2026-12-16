@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Navigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { getLocalUser, updateUserLastTool } from "@/lib/localUser";
 import { trackProgress } from "@/lib/trackProgress";
@@ -61,12 +61,9 @@ export default function Module() {
     })();
   }, [method]);
 
+  // Chemin inconnu (ex. retour d'une connexion Google) : on ramène à l'accueil.
   if (!subjectLabel || !config) {
-    return (
-      <div className="p-10 text-center">
-        Module introuvable. <Link to="/" className="text-primary underline">Retour</Link>
-      </div>
-    );
+    return <Navigate to="/" replace />;
   }
 
   const Comp = config.Comp;
